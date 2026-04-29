@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Brankas Yayasan - Merah Putih Luxe</title>
+    <style>
+        :root {
+            --bg-hitam: #050505;
+            --merah-lux: #e63946;
+            --merah-gelap: #9b2226;
+            --putih-bersih: #f8f9fa;
+            --emas-angka: #f1c40f;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-hitam); 
+            background-image: radial-gradient(circle at top, #2b0d0d 0%, #050505 100%);
+            margin: 0; padding: 20px; color: var(--putih-bersih); 
+        }
+        .container { 
+            max-width: 1100px; margin: auto; 
+            background: rgba(10, 10, 10, 0.8);
+            padding: 40px; border-radius: 20px; 
+            border: 1px solid var(--merah-lux);
+            box-shadow: 0 0 30px rgba(230, 57, 70, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        header { 
+            text-align: center; margin-bottom: 40px; 
+            border-bottom: 2px solid var(--merah-lux);
+            padding-bottom: 20px;
+        }
+        h1 { 
+            margin: 0; font-size: 2.2rem; letter-spacing: 2px; text-transform: uppercase;
+            background: linear-gradient(to bottom, #ffffff 50%, #e63946 50%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.5));
+        }
+        .subtitle { font-size: 0.9em; color: var(--putih-bersih); margin-top: 10px; opacity: 0.8; letter-spacing: 2px; }
+
+        .vault-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; 
+        }
+        .card { 
+            background: var(--glass); padding: 20px; border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .card:hover { 
+            background: rgba(230, 57, 70, 0.1);
+            border-color: var(--merah-lux);
+            transform: translateY(-5px);
+        }
+        .card::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--merah-lux);
+        }
+        .card h3 { margin: 0; font-size: 0.75rem; color: var(--putih-bersih); text-transform: uppercase; opacity: 0.7; }
+        .card .balance { 
+            font-size: 1.6rem; font-weight: bold; margin: 15px 0; 
+            color: var(--emas-angka); font-family: 'Consolas', monospace;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+        }
+        .card strong { display: block; font-size: 0.8rem; color: var(--merah-lux); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px; }
+
+        .input-section { 
+            margin-top: 40px; padding: 30px; border-radius: 15px; 
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 1px solid var(--merah-lux);
+        }
+        .input-group { display: flex; gap: 15px; margin-top: 15px; }
+        input { 
+            flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #333; 
+            background: #000; color: #fff; font-size: 1.2rem; font-weight: bold;
+        }
+        button { 
+            background: var(--merah-lux); color: white; border: none; 
+            padding: 0 40px; border-radius: 8px; font-weight: bold; cursor: pointer; 
+            text-transform: uppercase; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+        }
+        button:hover { background: var(--merah-gelap); box-shadow: 0 0 20px var(--merah-lux); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; background: var(--glass); border-radius: 10px; overflow: hidden; }
+        th { background: var(--merah-lux); color: white; padding: 15px; text-align: left; font-size: 0.8rem; }
+        td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-family: monospace; }
+        .tag { color: var(--merah-lux); border: 1px solid var(--merah-lux); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MANAJEMEN KAS YAYASAN</h1>
+        <div class="subtitle">KENDALI SEKRETARIS - PERADABAN DIGITAL DARI KEBUN</div>
+    </header>
+
+    <div class="vault-grid">
+        <div class="card">
+            <h3>Honor Struktur (25%)</h3>
+            <div id="v-honor" class="balance">Rp 0</div>
+            <strong>PENGURUS & PENGAWAS</strong>
+        </div>
+        <div class="card">
+            <h3>Kegiatan Sosial (30%)</h3>
+            <div id="v-sosial" class="balance">Rp 0</div>
+            <strong>PROGRAM YAYASAN</strong>
+        </div>
+        <div class="card">
+            <h3>Operasional Net (25%)</h3>
+            <div id="v-net" class="balance">Rp 0</div>
+            <strong>BANDWIDTH & LISTRIK</strong>
+        </div>
+        <div class="card">
+            <h3>Cadangan Alat (15%)</h3>
+            <div id="v-alat" class="balance">Rp 0</div>
+            <strong>UPGRADE JARINGAN</strong>
+        </div>
+        <div class="card">
+            <h3>Kas Abadi (5%)</h3>
+            <div id="v-kas" class="balance">Rp 0</div>
+            <strong>DANA DARURAT</strong>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <label><strong>INPUT PEMASUKAN BARU:</strong></label>
+        <div class="input-group">
+            <input type="number" id="nominal" placeholder="Contoh: 5000000">
+            <button onclick="proses()">PROSES DATA</button>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>WAKTU</th>
+                <th>KEGIATAN</th>
+                <th>NOMINAL</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody id="riwayat"></tbody>
+    </table>
+</div>
+
+<script>
+    let saldo = { h: 0, s: 0, n: 0, a: 0, k: 0 };
+
+    function fmt(v) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+    }
+
+    function proses() {
+        let val = parseFloat(document.getElementById('nominal').value);
+        if (!val || val <= 0) return alert("Masukkan nominal!");
+
+        saldo.h += val * 0.25;
+        saldo.s += val * 0.30;
+        saldo.n += val * 0.25;
+        saldo.a += val * 0.15;
+        saldo.k += val * 0.05;
+
+        document.getElementById('v-honor').innerText = fmt(saldo.h);
+        document.getElementById('v-sosial').innerText = fmt(saldo.s);
+        document.getElementById('v-net').innerText = fmt(saldo.n);
+        document.getElementById('v-alat').innerText = fmt(saldo.a);
+        document.getElementById('v-kas').innerText = fmt(saldo.k);
+
+        let row = `<tr>
+            <td>${new Date().toLocaleTimeString()}</td>
+            <td>Iuran Masuk Yayasan</td>
+            <td>${fmt(val)}</td>
+            <td><span class="tag">SUCCESS</span></td>
+        </tr>`;
+        document.getElementById('riwayat').insertAdjacentHTML('afterbegin', row);
+        document.getElementById('nominal').value = '';
+    }
+</script>
+
+</body>
+</html>
